@@ -1,0 +1,10 @@
+{
+  "name": "MNSNMG AI",
+  "short_name": "MNSNMG AI",
+  "description": "Your private, offline-first personal workspace",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c111b",
+  "theme_color": "#101827",
+  "icons": []
+}

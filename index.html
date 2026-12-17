@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="MNSNMG AI — your private, offline-first personal workspace.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>MNSNMG AI</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6fb;--panel:#fff;--panel2:#edf1f8;--ink:#172033;--muted:#68748a;--line:#dfe5ef;--accent:#526fe5;--accent2:#e8edff;--good:#16845b;--shadow:0 12px 35px #1c2b4b12}
+@media(prefers-color-scheme:dark){:root{--bg:#0c111b;--panel:#141c2a;--panel2:#1c2738;--ink:#edf2ff;--muted:#a0acc0;--line:#29364a;--accent:#9aabff;--accent2:#26345b;--good:#55d6a0;--shadow:0 12px 35px #0003}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.app{max-width:760px;margin:auto;min-height:100dvh;padding:env(safe-area-inset-top) 16px calc(86px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 2px 16px}.brand{font-weight:850;letter-spacing:.12em;font-size:19px}.sub{font-size:10px;letter-spacing:.16em;color:var(--muted);margin-top:3px}.status{font-size:11px;color:var(--good);border:1px solid var(--line);padding:6px 9px;border-radius:99px}
+.hero{padding:23px;border-radius:25px;background:linear-gradient(135deg,#182541,#354d89);color:white;box-shadow:var(--shadow);margin-bottom:19px}.hero small{color:#c5d1f4;letter-spacing:.13em;font-weight:700}.hero h1{font-size:27px;line-height:1.12;margin:12px 0 8px}.hero p{color:#d5def5;margin:0 0 18px}.ask{display:flex;gap:8px;background:#ffffff18;border:1px solid #ffffff35;padding:7px;border-radius:14px}.ask input{min-width:0;flex:1;background:transparent;border:0;color:white;padding:8px;outline:none}.ask input::placeholder{color:#d3dcf2}.ask button{background:#fff;color:#1c2a4b;border:0;border-radius:10px;padding:0 14px;font-weight:750}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 11px}.sectionhead h2{font-size:16px;margin:0}.hint{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile,.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}.tile{cursor:pointer;text-align:left;color:var(--ink);min-height:112px}.tile .ico{font-size:22px}.tile strong{display:block;margin-top:11px}.tile span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.panel{margin-top:12px}.row{display:flex;gap:8px}.row input,.row textarea,.field{width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;outline:none}.row button,.primary,.smallbtn{border:0;border-radius:12px;background:var(--accent);color:white;padding:11px 14px;font-weight:700}.item{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item input{margin-top:4px;accent-color:var(--accent)}.item .txt{flex:1;overflow-wrap:anywhere}.done{text-decoration:line-through;color:var(--muted)}.delete{background:transparent;color:var(--muted);border:0;font-size:18px;padding:0 5px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:clamp(12px,5vw,38px);z-index:5}nav button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:11px;display:grid;gap:3px;justify-items:center}nav button b{font-size:19px}nav button.active{color:var(--accent)}
+.view{display:none}.view.active{display:block}.response{white-space:pre-wrap;color:var(--ink);margin-top:12px}.note{min-height:110px;resize:vertical}.muted{color:var(--muted)}.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}.tag{font-size:11px;background:var(--accent2);color:var(--accent);padding:4px 8px;border-radius:99px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0 8px}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">MNSNMG AI</div><div class="sub">PERSONAL INTELLIGENCE</div></div><div class="status">● LOCAL MODE</div></header>
+<main>
+<section id="home" class="view active">
+<div class="hero"><small>YOUR PRIVATE WORKSPACE</small><h1>Make room for<br>what matters.</h1><p>Your tasks, notes and everyday helper — saved on this device.</p><div class="ask"><input id="quickAsk" placeholder="Ask your offline assistant…" aria-label="Ask assistant"><button onclick="askQuick()">Ask</button></div></div>
+<div class="sectionhead"><h2>Your workspace</h2><span class="hint">Choose a tool</span></div>
+<div class="grid">
+<button class="tile" onclick="show('assistant')"><div class="ico">✦</div><strong>AI Assistant</strong><span>Offline help & ideas</span></button>
+<button class="tile" onclick="show('tasks')"><div class="ico">☑</div><strong>My Tasks</strong><span>Plan and complete work</span></button>
+<button class="tile" onclick="show('notes')"><div class="ico">▤</div><strong>Smart Notes</strong><span>Keep thoughts locally</span></button>
+<button class="tile" onclick="show('tools')"><div class="ico">⌘</div><strong>Quick Tools</strong><span>Useful everyday utilities</span></button>
+</div>
+<div class="sectionhead"><h2>Today</h2><span class="tag" id="todayDate"></span></div>
+<div class="panel"><div id="todaySummary" class="muted">Your day starts with one small step.</div></div>
+</section>
+<section id="assistant" class="view">
+<div class="sectionhead"><h2>Offline assistant</h2><span class="tag">No internet needed</span></div>
+<div class="panel"><p class="muted">This starter assistant uses local rules and templates, not a downloaded large language model. It does not send your text anywhere.</p><div class="row"><input id="prompt" placeholder="What do you need help with?"><button onclick="ask()">Ask</button></div><div id="answer" class="response">Try: “plan my day”, “help me focus”, “write a checklist”, or “give me study tips”.</div></div>
+</section>
+<section id="tasks" class="view">
+<div class="sectionhead"><h2>My tasks</h2><span class="hint">Stored on this device</span></div>
+<div class="panel"><div class="row"><input id="taskInput" placeholder="Add a task…"><button onclick="addTask()">Add</button></div><div id="taskList"></div></div>
+</section>
+<section id="notes" class="view">
+<div class="sectionhead"><h2>Smart notes</h2><span class="hint">Private local notes</span></div>
+<div class="panel"><input id="noteTitle" class="field" placeholder="Note title"><textarea id="noteBody" class="field note" placeholder="Write anything you want to remember…"></textarea><div class="row" style="margin-top:9px"><button class="primary" onclick="saveNote()">Save note</button></div><div id="noteList"></div></div>
+</section>
+<section id="tools" class="view">
+<div class="sectionhead"><h2>Quick tools</h2></div>
+<div class="panel"><strong>Focus timer</strong><p class="muted">A simple 25-minute focus session.</p><div style="font-size:38px;font-weight:800;margin:10px 0" id="timer">25:00</div><div class="row"><button onclick="startTimer()">Start</button><button class="smallbtn" onclick="resetTimer()" style="background:var(--panel2);color:var(--ink)">Reset</button></div></div>
+<div class="panel"><strong>Quick calculator</strong><p class="muted">Basic arithmetic. Use +, −, ×, ÷ and brackets.</p><div class="row"><input id="calcInput" placeholder="e.g. (125 + 75) / 2"><button onclick="calculate()">Calculate</button></div><div id="calcResult" class="response"></div></div>
+</section>
+</main>
+<footer>MNSNMG AI · Offline-first starter · Your data stays in this browser</footer>
+</div>
+<nav>
+<button class="active" data-view="home" onclick="show('home')"><b>⌂</b>Home</button>
+<button data-view="assistant" onclick="show('assistant')"><b>✦</b>Assistant</button>
+<button data-view="tasks" onclick="show('tasks')"><b>☑</b>Tasks</button>
+<button data-view="notes" onclick="show('notes')"><b>▤</b>Notes</button>
+<button data-view="tools" onclick="show('tools')"><b>⌘</b>Tools</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='tasks')renderTasks();if(id==='notes')renderNotes()}
+function addTask(){let v=$('taskInput').value.trim();if(!v)return;let a=read('mns_tasks',[]);a.unshift({id:Date.now(),text:v,done:false});write('mns_tasks',a);$('taskInput').value='';renderTasks();summary()}
+function toggleTask(id){let a=read('mns_tasks',[]);a=a.map(x=>x.id===id?{...x,done:!x.done}:x);write('mns_tasks',a);renderTasks();summary()}
+function delTask(id){write('mns_tasks',read('mns_tasks',[]).filter(x=>x.id!==id));renderTasks();summary()}
+function renderTasks(){let a=read('mns_tasks',[]);$('taskList').innerHTML=a.length?a.map(x=>`<div class="item"><input type="checkbox" ${x.done?'checked':''} onchange="toggleTask(${x.id})"><div class="txt ${x.done?'done':''}">${escapeHTML(x.text)}</div><button class="delete" onclick="delTask(${x.id})" aria-label="Delete">×</button></div>`).join(''):'<div class="empty">No tasks yet. Add your first task above.</div>'}
+function saveNote(){let title=$('noteTitle').value.trim()||'Untitled note',body=$('noteBody').value.trim();if(!body){$('noteBody').focus();return}let a=read('mns_notes',[]);a.unshift({id:Date.now(),title,body,created:new Date().toLocaleString()});write('mns_notes',a);$('noteTitle').value='';$('noteBody').value='';renderNotes()}
+function delNote(id){write('mns_notes',read('mns_notes',[]).filter(x=>x.id!==id));renderNotes()}
+function renderNotes(){let a=read('mns_notes',[]);$('noteList').innerHTML=a.length?'<div class="sectionhead"><h2>Saved notes</h2></div>'+a.map(x=>`<div class="item"><div class="txt"><strong>${escapeHTML(x.title)}</strong><div class="muted" style="font-size:11px">${escapeHTML(x.created)}</div><div style="margin-top:5px">${escapeHTML(x.body).replace(/\n/g,'<br>')}</div></div><button class="delete" onclick="delNote(${x.id})">×</button></div>`).join(''):'<div class="empty">Your saved notes will appear here.</div>'}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function assistantReply(q){let s=q.toLowerCase();if(/plan|day|schedule/.test(s)){let tasks=read('mns_tasks',[]).filter(x=>!x.done);return 'A simple plan for today:\n1. Choose your most important task.\n2. Work on it for 25 minutes without distractions.\n3. Take a 5-minute break.\n4. Finish two smaller tasks.\n5. Review what you completed.\n\nYou currently have '+tasks.length+' unfinished task(s).'}if(/focus|procrastinat|distract/.test(s))return 'Try this focus reset:\n• Write one specific outcome.\n• Put your phone on silent for 25 minutes.\n• Start with the smallest possible action.\n• When distracted, note it and return to the task.\n• Take a short break when the timer ends.';if(/checklist|list/.test(s))return 'Quick checklist:\n□ Define the outcome\n□ Gather what you need\n□ Do the first 10-minute step\n□ Check your work\n□ Record the next action';if(/study|learn|mbbs|anatomy/.test(s))return 'Study method:\n1. Preview the topic and identify the big picture.\n2. Learn each concept: what, where, why and how.\n3. Draw it from memory.\n4. Explain it aloud in simple words.\n5. Test yourself without looking at the notes.\n6. Review it tomorrow.';if(/write|email|message|application/.test(s))return 'I can help structure a draft. Start by noting: who it is for, what you need to say, the key details, and the tone (formal, friendly or brief). This offline starter does not yet generate unrestricted natural-language writing.';if(/hello|hi\b|hey/.test(s))return 'Hello! I am MNSNMG AI, running in local starter mode. I can help you organize tasks, focus, study and build checklists.';return 'I am running in offline starter mode, so my responses use built-in guidance rather than a full language model. Try asking me to plan your day, improve focus, create a checklist or suggest a study method.'}
+function ask(){let q=$('prompt').value.trim();if(!q)return;$('answer').textContent=assistantReply(q);$('prompt').value=''}
+function askQuick(){let q=$('quickAsk').value.trim();if(!q)return;show('assistant');$('prompt').value=q;ask();$('quickAsk').value=''}
+let remain=1500,interval=null;function paintTimer(){$('timer').textContent=String(Math.floor(remain/60)).padStart(2,'0')+':'+String(remain%60).padStart(2,'0')}
+function startTimer(){if(interval)return;interval=setInterval(()=>{if(remain>0){remain--;paintTimer()}else{clearInterval(interval);interval=null;alert('Focus session complete. Take a short break.')}},1000)}
+function resetTimer(){clearInterval(interval);interval=null;remain=1500;paintTimer()}
+function calculate(){let v=$('calcInput').value.trim();if(!/^[0-9+\-*/().%\s]+$/.test(v)){ $('calcResult').textContent='Please enter a basic arithmetic expression.';return}try{let n=Function('"use strict";return ('+v+')')();$('calcResult').textContent=Number.isFinite(n)?String(n):'Invalid calculation'}catch{$('calcResult').textContent='Could not calculate that expression.'}}
+function summary(){let a=read('mns_tasks',[]),done=a.filter(x=>x.done).length;$('todaySummary').textContent=a.length?`${done} of ${a.length} tasks completed · ${a.length-done} remaining.`:'Add a task to give your day a clear starting point.'}
+$('todayDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});renderTasks();renderNotes();summary();paintTimer();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
