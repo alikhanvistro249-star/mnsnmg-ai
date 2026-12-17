@@ -1,0 +1,27 @@
+
+{
+  "id": "/mnsnmg-ai/",
+  "name": "MNSNMG AI",
+  "short_name": "MNSNMG",
+  "description": "Your private, offline-first personal workspace",
+  "start_url": "/mnsnmg-ai/",
+  "scope": "/mnsnmg-ai/",
+  "display": "standalone",
+  "background_color": "#0c111b",
+  "theme_color": "#101827",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/mnsnmg-ai/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/mnsnmg-ai/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
